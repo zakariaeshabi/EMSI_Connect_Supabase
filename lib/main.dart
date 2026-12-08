@@ -7,10 +7,13 @@ import 'screens/login_page.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await Supabase.initialize(
-    url: 'https://cwjnbwvofcvhqcutuxjl.supabase.co',
-    anonKey: 'sb_publishable_4Ai4UYnr5WoWRd_T-yjtig_4CdLycW8',
-  );
+  const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
+  const publishableKey = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
+  if (supabaseUrl.isEmpty || publishableKey.isEmpty) {
+    throw StateError('Configuration Supabase absente. Consultez le README.');
+  }
+
+  await Supabase.initialize(url: supabaseUrl, publishableKey: publishableKey);
 
   runApp(const MyApp());
 }
